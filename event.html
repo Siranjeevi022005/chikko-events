@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holy Family Decoration</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .gradient-gold { background: linear-gradient(135deg, #D4AF37 0%, #F4E4BA 50%, #D4AF37 100%); }
+    .gradient-royal { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+    .glass-card { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); }
+    .nav-active { border-bottom: 3px solid #D4AF37; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .float-animation { animation: float 3s ease-in-out infinite; }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .shimmer { background: linear-gradient(90deg, #D4AF37 0%, #F4E4BA 50%, #D4AF37 100%); background-size: 200% 100%; animation: shimmer 3s infinite; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; display: flex; align-items: center; justify-content: center; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 1100; padding: 16px 24px; border-radius: 8px; color: white; font-weight: 500; transform: translateX(120%); transition: transform 0.3s ease; }
+    .toast.show { transform: translateX(0); }
+    .toast.success { background: #10B981; }
+    .toast.error { background: #EF4444; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full font-body bg-gradient-to-br from-slate-50 to-amber-50">
+  <div id="app" class="h-full overflow-auto"><!-- Navigation -->
+   <nav id="main-nav" class="sticky top-0 z-50 gradient-royal shadow-xl">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+       <div class="text-3xl">
+        🎊
+       </div>
+       <div>
+        <h1 id="nav-company" class="font-display text-xl font-bold text-amber-400">Holy Family Decoration </h1>
+        <p id="nav-tagline" class="text-xs text-amber-200/80">Creating Magical Decoration</p>
+       </div>
+      </div><!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-1"><button onclick="navigateTo('home')" class="nav-btn px-4 py-2 text-white/90 hover:text-amber-400 transition-colors text-sm font-medium">Home</button>
+       <div class="relative group"><button class="nav-btn px-4 py-2 text-white/90 hover:text-amber-400 transition-colors text-sm font-medium flex items-center gap-1"> Events <span class="text-xs">▼</span> </button>
+        <div class="absolute top-full left-0 hidden group-hover:block bg-white rounded-lg shadow-xl py-2 min-w-48 z-50"><a onclick="navigateTo('events','dj')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer">🎧 DJ Services</a> <a onclick="navigateTo('events','lights')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer">💡 Light Setting</a> <a onclick="navigateTo('events','dance')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer">💃 Dance Performances</a>
+        </div>
+       </div>
+       <div class="relative group"><button class="nav-btn px-4 py-2 text-white/90 hover:text-amber-400 transition-colors text-sm font-medium flex items-center gap-1"> Decorations <span class="text-xs">▼</span> </button>
+        <div class="absolute top-full left-0 hidden group-hover:block bg-white rounded-lg shadow-xl py-2 min-w-48 z-50"><a onclick="navigateTo('decorations','marriage')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer">💒 Marriage Decoration</a> <a onclick="navigateTo('decorations','birthday')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer">🎂 Birthday Decoration</a> <a onclick="navigateTo('decorations','corporate')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer">🏢 Corporate Decoration</a>
+        </div>
+       </div>
+       <div class="relative group"><button class="nav-btn px-4 py-2 text-white/90 hover:text-amber-400 transition-colors text-sm font-medium flex items-center gap-1"> Rooms <span class="text-xs">▼</span> </button>
+        <div class="absolute top-full left-0 hidden group-hover:block bg-white rounded-lg shadow-xl py-2 min-w-48 z-50"><a onclick="navigateTo('rooms','theater')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer">🎭 Theater Style</a> <a onclick="navigateTo('rooms','ushape')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer">🔲 U-Shape</a> <a onclick="navigateTo('rooms','boardroom')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer">📋 Boardroom</a> <a onclick="navigateTo('rooms','banquet')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer">🍽️ Banquet Hall</a>
+        </div>
+       </div><button onclick="navigateTo('services')" class="nav-btn px-4 py-2 text-white/90 hover:text-amber-400 transition-colors text-sm font-medium">Services</button> <button onclick="navigateTo('about')" class="nav-btn px-4 py-2 text-white/90 hover:text-amber-400 transition-colors text-sm font-medium">About Us</button>
+      </div>
+      <div class="flex items-center gap-2"><button onclick="openBookingModal()" class="hidden sm:block px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 rounded-lg font-semibold text-sm transition-all shadow-lg hover:shadow-amber-500/30"> Book Now </button>
+       <div class="relative"><button onclick="toggleUserMenu()" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/10 transition-colors">
+         <div class="w-8 h-8 rounded-full bg-amber-400 flex items-center justify-center text-slate-900 font-bold text-sm" id="user-avatar">
+          U
+         </div><span class="text-white/90 text-sm hidden sm:block" id="user-role">User</span> </button>
+        <div id="user-menu" class="absolute right-0 top-full mt-2 bg-white rounded-lg shadow-xl py-2 min-w-40 hidden z-50"><a onclick="switchRole('user')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer text-sm">👤 User View</a> <a onclick="switchRole('organizer')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer text-sm">📋 Event Organizer</a> <a onclick="switchRole('admin')" class="block px-4 py-2 text-slate-700 hover:bg-amber-50 cursor-pointer text-sm">⚙️ Admin Panel</a>
+        </div>
+       </div><!-- Mobile Menu Button --> <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg></button>
+      </div>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 border-t border-amber-400/20">
+     <div class="px-4 py-3 space-y-2"><button onclick="navigateTo('home')" class="block w-full text-left px-3 py-2 text-white hover:bg-amber-400/20 rounded-lg">Home</button> <button onclick="navigateTo('events')" class="block w-full text-left px-3 py-2 text-white hover:bg-amber-400/20 rounded-lg">Events</button> <button onclick="navigateTo('decorations')" class="block w-full text-left px-3 py-2 text-white hover:bg-amber-400/20 rounded-lg">Decorations</button> <button onclick="navigateTo('rooms')" class="block w-full text-left px-3 py-2 text-white hover:bg-amber-400/20 rounded-lg">Rooms</button> <button onclick="navigateTo('services')" class="block w-full text-left px-3 py-2 text-white hover:bg-amber-400/20 rounded-lg">Services</button> <button onclick="navigateTo('about')" class="block w-full text-left px-3 py-2 text-white hover:bg-amber-400/20 rounded-lg">About Us</button> <button onclick="openBookingModal()" class="block w-full px-3 py-2 bg-amber-500 text-slate-900 rounded-lg font-semibold text-center mt-3">Book Now</button>
+     </div>
+    </div>
+   </nav><!-- Main Content Container -->
+   <main id="main-content"><!-- HOME PAGE -->
+    <section id="page-home" class="page-section"><!-- Hero Section -->
+     <div class="relative gradient-royal min-h-96 overflow-hidden">
+      <div class="absolute inset-0 opacity-20">
+       <div class="absolute top-10 left-10 text-6xl float-animation">
+        🎈
+       </div>
+       <div class="absolute top-20 right-20 text-5xl float-animation" style="animation-delay: 0.5s">
+        🌸
+       </div>
+       <div class="absolute bottom-20 left-1/4 text-4xl float-animation" style="animation-delay: 1s">
+        ✨
+       </div>
+       <div class="absolute bottom-10 right-1/3 text-5xl float-animation" style="animation-delay: 1.5s">
+        🎊
+       </div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 py-20 text-center">
+       <div class="inline-block mb-4 px-4 py-1 bg-amber-400/20 rounded-full"><span class="text-amber-400 text-sm font-medium">✨ Premium Event Services</span>
+       </div>
+       <h1 id="hero-title" class="font-display text-4xl md:text-6xl font-bold text-white mb-4">Holy Family <span class="text-amber-400">Decoration</span><br>
+        Into Reality</h1>
+       <p id="hero-subtitle" class="text-lg text-white/80 max-w-2xl mx-auto mb-8">From elegant balloon arches to stunning floral arrangements, we create breathtaking decorations that make your special moments truly unforgettable.</p>
+       <div class="flex flex-col sm:flex-row gap-4 justify-center"><button onclick="openBookingModal()" class="px-8 py-4 shimmer text-slate-900 rounded-xl font-bold text-lg shadow-2xl hover:scale-105 transition-transform"> 🎉 Start Planning Your Event </button> <button onclick="navigateTo('services')" class="px-8 py-4 border-2 border-amber-400 text-amber-400 rounded-xl font-semibold hover:bg-amber-400 hover:text-slate-900 transition-all"> Explore Services </button>
+       </div>
+      </div>
+     </div><!-- Stats Section -->
+     <div class="max-w-7xl mx-auto px-4 -mt-10 relative z-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+       <div class="glass-card rounded-2xl p-6 text-center shadow-xl">
+        <div class="text-3xl mb-2">
+         🎊
+        </div>
+        <div class="text-3xl font-bold text-amber-600">
+         500+
+        </div>
+        <div class="text-slate-600 text-sm">
+         Events Completed
+        </div>
+       </div>
+       <div class="glass-card rounded-2xl p-6 text-center shadow-xl">
+        <div class="text-3xl mb-2">
+         😊
+        </div>
+        <div class="text-3xl font-bold text-amber-600">
+         1000+
+        </div>
+        <div class="text-slate-600 text-sm">
+         Happy Clients
+        </div>
+       </div>
+       <div class="glass-card rounded-2xl p-6 text-center shadow-xl">
+        <div class="text-3xl mb-2">
+         👨‍🎨
+        </div>
+        <div class="text-3xl font-bold text-amber-600">
+         50+
+        </div>
+        <div class="text-slate-600 text-sm">
+         Expert Decorators
+        </div>
+       </div>
+       <div class="glass-card rounded-2xl p-6 text-center shadow-xl">
+        <div class="text-3xl mb-2">
+         ⭐
+        </div>
+        <div class="text-3xl font-bold text-amber-600">
+         4.9
+        </div>
+        <div class="text-slate-600 text-sm">
+         Customer Rating
+        </div>
+       </div>
+      </div>
+     </div><!-- Featured Services -->
+     <div class="max-w-7xl mx-auto px-4 py-16">
+      <div class="text-center mb-12"><span class="text-amber-600 font-medium">Our Specialties</span>
+       <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-800 mt-2">Featured Services</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+       <div class="group bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-2">
+        <div class="h-48 bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center"><span class="text-8xl group-hover:scale-110 transition-transform"></span>
+            
+        </div>
+        <div class="p-6">
+         <h3 class="font-display text-xl font-bold text-slate-800 mb-2">Balloon Decorations</h3>
+         <p class="text-slate-600 text-sm mb-4">Creative balloon arches, bouquets, and custom installations for every occasion.</p>
+         <div class="flex justify-between items-center"><span class="text-amber-600 font-bold">From ₹5,000</span> <button onclick="openBookingModal('balloon')" class="px-4 py-2 bg-amber-100 text-amber-700 rounded-lg text-sm font-medium hover:bg-amber-200 transition-colors">Book Now</button>
+         </div>
+        </div>
+       </div>
+       <div class="group bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-2">
+        <div class="h-48 bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center"><span class="text-8xl group-hover:scale-110 transition-transform"></span>
+          <img src="h1.jpeg"class="h-48 bg-gradient-to-br rounded-3xl from-pink-400 to-rose-500 flex items-center justify-center">
+        </div>
+        <div class="p-6">
+         <h3 class="font-display text-xl font-bold text-slate-800 mb-2">Flower Decorations</h3>
+         <p class="text-slate-600 text-sm mb-4">Elegant floral arrangements with fresh flowers and premium materials.</p>
+         <div class="flex justify-between items-center"><span class="text-amber-600 font-bold">From ₹8,000</span> <button onclick="openBookingModal('flower')" class="px-4 py-2 bg-amber-100 text-amber-700 rounded-lg text-sm font-medium hover:bg-amber-200 transition-colors">Book Now</button>
+         </div>
+        </div>
+       </div>
+       <div class="group bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-2">
+        <div class="h-48 bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center"><span class="text-8xl group-hover:scale-110 transition-transform">🎭</span>
+        </div>
+        <div class="p-6">
+         <h3 class="font-display text-xl font-bold text-slate-800 mb-2">Complete Event Package</h3>
+         <p class="text-slate-600 text-sm mb-4">DJ, lighting, dance, and full decoration - everything for your event.</p>
+         <div class="flex justify-between items-center"><span class="text-amber-600 font-bold">From ₹25,000</span> <button onclick="openBookingModal('complete')" class="px-4 py-2 bg-amber-100 text-amber-700 rounded-lg text-sm font-medium hover:bg-amber-200 transition-colors">Book Now</button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Testimonials -->
+     <div class="gradient-royal py-16">
+      <div class="max-w-7xl mx-auto px-4">
+       <div class="text-center mb-12"><span class="text-amber-400 font-medium">Testimonials</span>
+        <h2 class="font-display text-3xl font-bold text-white mt-2">What Our Clients Say</h2>
+       </div>
+       <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-6">
+         <div class="flex items-center gap-1 mb-3"><span class="text-amber-400">★★★★★</span>
+         </div>
+         <p class="text-white/90 text-sm mb-4">"Amazing decoration for our wedding! The team was professional and creative. Highly recommended!"</p>
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-amber-400 flex items-center justify-center font-bold text-slate-900">
+           P
+          </div>
+          <div>
+           <div class="text-white font-medium">
+            Priya Sharma
+           </div>
+           <div class="text-white/60 text-xs">
+            Wedding Event
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-6">
+         <div class="flex items-center gap-1 mb-3"><span class="text-amber-400">★★★★★</span>
+         </div>
+         <p class="text-white/90 text-sm mb-4">"Perfect birthday party setup! Kids loved the balloon decorations. Will definitely book again."</p>
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-amber-400 flex items-center justify-center font-bold text-slate-900">
+           R
+          </div>
+          <div>
+           <div class="text-white font-medium">
+            Rahul Verma
+           </div>
+           <div class="text-white/60 text-xs">
+            Birthday Party
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-6">
+         <div class="flex items-center gap-1 mb-3"><span class="text-amber-400">★★★★★</span>
+         </div>
+         <p class="text-white/90 text-sm mb-4">"Excellent corporate event management. Professional service and stunning decor."</p>
+         <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-amber-400 flex items-center justify-center font-bold text-slate-900">
+           A
+          </div>
+          <div>
+           <div class="text-white font-medium">
+            Anita Desai
+           </div>
+           <div class="text-white/60 text-xs">
+            Corporate Event
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- EVENTS PAGE -->
+    <section id="page-events" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="text-center mb-12"><span class="text-amber-600 font-medium">Event Services</span>
+       <h2 class="font-display text-4xl font-bold text-slate-800 mt-2">Make Your Event Memorable</h2>
+       <p class="text-slate-600 mt-3 max-w-2xl mx-auto">Professional event services including DJ, lighting, and dance performances</p>
+      </div><!-- DJ Services -->
+      <div id="events-dj" class="mb-16">
+       <div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl p-8 md:p-12 text-white mb-8">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+         <div class="text-9xl">
+          🎧
+         </div>
+         <div class="flex-1">
+          <h3 class="font-display text-3xl font-bold mb-4">DJ Services</h3>
+          <p class="text-white/80 mb-6">Professional DJs with top-quality sound systems for weddings, parties, and corporate events.</p>
+          <div class="grid grid-cols-2 gap-4 mb-6">
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹15,000
+            </div>
+            <div class="text-sm text-white/70">
+             Basic Package (4 hrs)
+            </div>
+           </div>
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹25,000
+            </div>
+            <div class="text-sm text-white/70">
+             Premium Package (8 hrs)
+            </div>
+           </div>
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹40,000
+            </div>
+            <div class="text-sm text-white/70">
+             Deluxe Package (Full Day)
+            </div>
+           </div>
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹60,000
+            </div>
+            <div class="text-sm text-white/70">
+             Celebrity DJ Package
+            </div>
+           </div>
+          </div><button onclick="openBookingModal('dj')" class="px-6 py-3 bg-white text-purple-600 rounded-xl font-bold hover:bg-amber-100 transition-colors">Book DJ Now</button>
+         </div>
+        </div>
+       </div>
+      </div><!-- Light Setting -->
+      <div id="events-lights" class="mb-16">
+       <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-3xl p-8 md:p-12 text-white mb-8">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+         <div class="flex-1 order-2 md:order-1">
+          <h3 class="font-display text-3xl font-bold mb-4">Light Setting &amp; Effects</h3>
+          <p class="text-white/80 mb-6">Transform your venue with stunning lighting designs - from fairy lights to laser shows.</p>
+          <div class="grid grid-cols-2 gap-4 mb-6">
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹8,000
+            </div>
+            <div class="text-sm text-white/70">
+             Fairy Lights Setup
+            </div>
+           </div>
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹18,000
+            </div>
+            <div class="text-sm text-white/70">
+             LED Wall &amp; Uplighting
+            </div>
+           </div>
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹35,000
+            </div>
+            <div class="text-sm text-white/70">
+             Full Stage Lighting
+            </div>
+           </div>
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹50,000
+            </div>
+            <div class="text-sm text-white/70">
+             Laser &amp; Fog Effects
+            </div>
+           </div>
+          </div><button onclick="openBookingModal('lights')" class="px-6 py-3 bg-white text-amber-600 rounded-xl font-bold hover:bg-amber-100 transition-colors">Book Lighting</button>
+         </div>
+         <div class="text-9xl order-1 md:order-2">
+          💡
+         </div>
+        </div>
+       </div>
+      </div><!-- Dance Performances -->
+      <div id="events-dance" class="mb-8">
+       <div class="bg-gradient-to-r from-rose-500 to-red-500 rounded-3xl p-8 md:p-12 text-white">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+         <div class="text-9xl">
+          💃
+         </div>
+         <div class="flex-1">
+          <h3 class="font-display text-3xl font-bold mb-4">Dance Performances</h3>
+          <p class="text-white/80 mb-6">Professional dancers for sangeet, weddings, and special celebrations.</p>
+          <div class="grid grid-cols-2 gap-4 mb-6">
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹12,000
+            </div>
+            <div class="text-sm text-white/70">
+             Solo Performance
+            </div>
+           </div>
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹25,000
+            </div>
+            <div class="text-sm text-white/70">
+             Group Dance (4-6)
+            </div>
+           </div>
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹45,000
+            </div>
+            <div class="text-sm text-white/70">
+             Full Troupe (10+)
+            </div>
+           </div>
+           <div class="bg-white/20 rounded-xl p-4">
+            <div class="font-bold text-lg">
+             ₹75,000
+            </div>
+            <div class="text-sm text-white/70">
+             Celebrity Choreographer
+            </div>
+           </div>
+          </div><button onclick="openBookingModal('dance')" class="px-6 py-3 bg-white text-rose-600 rounded-xl font-bold hover:bg-amber-100 transition-colors">Book Dance Performance</button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- DECORATIONS PAGE -->
+    <section id="page-decorations" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="text-center mb-12"><span class="text-amber-600 font-medium">Decoration Services</span>
+       <h2 class="font-display text-4xl font-bold text-slate-800 mt-2">Stunning Decorations</h2>
+       <p class="text-slate-600 mt-3 max-w-2xl mx-auto">From balloons to flowers, we create magical settings for every occasion</p>
+      </div><!-- Marriage Decoration -->
+      <div id="decorations-marriage" class="mb-12">
+       <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+        <div class="h-64 bg-gradient-to-br from-rose-400 via-pink-500 to-red-500 flex items-center justify-center relative"><span class="text-9xl opacity-90">💒</span>
+         <div class="absolute bottom-4 left-4 bg-white/90 rounded-full px-4 py-2"><span class="font-bold text-rose-600">Most Popular</span>
+         </div>
+        </div>
+        <div class="p-8">
+         <h3 class="font-display text-2xl font-bold text-slate-800 mb-4">Marriage Decoration</h3>
+         <p class="text-slate-600 mb-6">Complete wedding decoration including mandap, stage, entrance, and venue styling.</p>
+         <div class="grid md:grid-cols-4 gap-4 mb-6">
+          <div class="border border-amber-200 rounded-xl p-4 text-center hover:bg-amber-50 transition-colors">
+           <div class="text-2xl mb-2">
+            🌸
+           </div>
+           <div class="font-bold text-amber-700">
+            ₹75,000
+           </div>
+           <div class="text-xs text-slate-600">
+            Silver Package
+           </div>
+           <ul class="text-xs text-slate-500 mt-2 text-left">
+            <li>• Basic mandap setup</li>
+            <li>• Entrance decoration</li>
+            <li>• 50 table centerpieces</li>
+           </ul>
+          </div>
+          <div class="border-2 border-amber-400 rounded-xl p-4 text-center bg-amber-50 relative">
+           <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-400 text-xs px-2 py-1 rounded-full font-bold">
+            POPULAR
+           </div>
+           <div class="text-2xl mb-2">
+            🌺
+           </div>
+           <div class="font-bold text-amber-700">
+            ₹1,50,000
+           </div>
+           <div class="text-xs text-slate-600">
+            Gold Package
+           </div>
+           <ul class="text-xs text-slate-500 mt-2 text-left">
+            <li>• Premium mandap</li>
+            <li>• Stage decoration</li>
+            <li>• Full venue styling</li>
+            <li>• Photo booth</li>
+           </ul>
+          </div>
+          <div class="border border-amber-200 rounded-xl p-4 text-center hover:bg-amber-50 transition-colors">
+           <div class="text-2xl mb-2">
+            💐
+           </div>
+           <div class="font-bold text-amber-700">
+            ₹2,50,000
+           </div>
+           <div class="text-xs text-slate-600">
+            Platinum Package
+           </div>
+           <ul class="text-xs text-slate-500 mt-2 text-left">
+            <li>• Designer mandap</li>
+            <li>• Complete venue design</li>
+            <li>• Premium flowers</li>
+            <li>• LED installations</li>
+           </ul>
+          </div>
+          <div class="border border-amber-200 rounded-xl p-4 text-center hover:bg-amber-50 transition-colors">
+           <div class="text-2xl mb-2">
+            👑
+           </div>
+           <div class="font-bold text-amber-700">
+            ₹5,00,000+
+           </div>
+           <div class="text-xs text-slate-600">
+            Royal Package
+           </div>
+           <ul class="text-xs text-slate-500 mt-2 text-left">
+            <li>• Custom design</li>
+            <li>• Celebrity decorator</li>
+            <li>• Unlimited flowers</li>
+            <li>• Multi-venue setup</li>
+           </ul>
+          </div>
+         </div><button onclick="openBookingModal('marriage')" class="w-full py-3 bg-rose-500 text-white rounded-xl font-bold hover:bg-rose-600 transition-colors">Book Marriage Decoration</button>
+        </div>
+       </div>
+      </div><!-- Birthday Decoration -->
+      <div id="decorations-birthday" class="mb-12">
+       <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+        <div class="h-64 bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-500 flex items-center justify-center"><span class="text-9xl opacity-90">🎂</span>
+        </div>
+        <div class="p-8">
+         <h3 class="font-display text-2xl font-bold text-slate-800 mb-4">Birthday Decoration</h3>
+         <p class="text-slate-600 mb-6">Fun and colorful birthday setups for kids and adults.</p>
+         <div class="grid md:grid-cols-4 gap-4 mb-6">
+          <div class="border border-blue-200 rounded-xl p-4 text-center hover:bg-blue-50 transition-colors">
+           <div class="text-2xl mb-2">
+            🎈
+           </div>
+           <div class="font-bold text-blue-700">
+            ₹5,000
+           </div>
+           <div class="text-xs text-slate-600">
+            Basic Package
+           </div>
+           <ul class="text-xs text-slate-500 mt-2 text-left">
+            <li>• Balloon arch</li>
+            <li>• Birthday banner</li>
+            <li>• Basic setup</li>
+           </ul>
+          </div>
+          <div class="border border-blue-200 rounded-xl p-4 text-center hover:bg-blue-50 transition-colors">
+           <div class="text-2xl mb-2">
+            🎉
+           </div>
+           <div class="font-bold text-blue-700">
+            ₹12,000
+           </div>
+           <div class="text-xs text-slate-600">
+            Standard Package
+           </div>
+           <ul class="text-xs text-slate-500 mt-2 text-left">
+            <li>• Theme decoration</li>
+            <li>• Balloon bouquets</li>
+            <li>• Photo backdrop</li>
+           </ul>
+          </div>
+          <div class="border-2 border-blue-400 rounded-xl p-4 text-center bg-blue-50">
+           <div class="text-2xl mb-2">
+            🎊
+           </div>
+           <div class="font-bold text-blue-700">
+            ₹25,000
+           </div>
+           <div class="text-xs text-slate-600">
+            Premium Package
+           </div>
+           <ul class="text-xs text-slate-500 mt-2 text-left">
+            <li>• Custom theme</li>
+            <li>• Stage setup</li>
+            <li>• Full venue decor</li>
+            <li>• Party props</li>
+           </ul>
+          </div>
+          <div class="border border-blue-200 rounded-xl p-4 text-center hover:bg-blue-50 transition-colors">
+           <div class="text-2xl mb-2">
+            ⭐
+           </div>
+           <div class="font-bold text-blue-700">
+            ₹50,000+
+           </div>
+           <div class="text-xs text-slate-600">
+            Luxury Package
+           </div>
+           <ul class="text-xs text-slate-500 mt-2 text-left">
+            <li>• Celebrity theme</li>
+            <li>• Professional setup</li>
+            <li>• Entertainment</li>
+            <li>• Custom props</li>
+           </ul>
+          </div>
+         </div><button onclick="openBookingModal('birthday')" class="w-full py-3 bg-blue-500 text-white rounded-xl font-bold hover:bg-blue-600 transition-colors">Book Birthday Decoration</button>
+        </div>
+       </div>
+      </div><!-- Corporate Decoration -->
+      <div id="decorations-corporate" class="mb-8">
+       <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+        <div class="h-64 bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800 flex items-center justify-center"><span class="text-9xl opacity-90">🏢</span>
+        </div>
+        <div class="p-8">
+         <h3 class="font-display text-2xl font-bold text-slate-800 mb-4">Corporate Decoration</h3>
+         <p class="text-slate-600 mb-6">Professional setups for conferences, launches, and corporate celebrations.</p>
+         <div class="grid md:grid-cols-4 gap-4 mb-6">
+          <div class="border border-slate-200 rounded-xl p-4 text-center hover:bg-slate-50 transition-colors">
+           <div class="text-2xl mb-2">
+            📊
+           </div>
+           <div class="font-bold text-slate-700">
+            ₹20,000
+           </div>
+           <div class="text-xs text-slate-600">
+            Meeting Setup
+           </div>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 text-center hover:bg-slate-50 transition-colors">
+           <div class="text-2xl mb-2">
+            🎤
+           </div>
+           <div class="font-bold text-slate-700">
+            ₹50,000
+           </div>
+           <div class="text-xs text-slate-600">
+            Conference Setup
+           </div>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 text-center hover:bg-slate-50 transition-colors">
+           <div class="text-2xl mb-2">
+            🚀
+           </div>
+           <div class="font-bold text-slate-700">
+            ₹1,00,000
+           </div>
+           <div class="text-xs text-slate-600">
+            Product Launch
+           </div>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 text-center hover:bg-slate-50 transition-colors">
+           <div class="text-2xl mb-2">
+            🏆
+           </div>
+           <div class="font-bold text-slate-700">
+            ₹2,00,000+
+           </div>
+           <div class="text-xs text-slate-600">
+            Gala Event
+           </div>
+          </div>
+         </div><button onclick="openBookingModal('corporate')" class="w-full py-3 bg-slate-700 text-white rounded-xl font-bold hover:bg-slate-800 transition-colors">Book Corporate Decoration</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- ROOMS PAGE -->
+    <section id="page-rooms" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="text-center mb-12"><span class="text-amber-600 font-medium">Venue Options</span>
+       <h2 class="font-display text-4xl font-bold text-slate-800 mt-2">Room Configurations</h2>
+       <p class="text-slate-600 mt-3 max-w-2xl mx-auto">Choose the perfect setup for your event</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8"><!-- Theater Style -->
+       <div id="rooms-theater" class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow">
+        <div class="h-48 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+         <div class="text-center text-white"><span class="text-6xl block mb-2">🎭</span> <span class="font-display text-xl">Theater Style</span>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center gap-4 mb-4">
+          <div class="bg-indigo-100 rounded-xl px-4 py-2"><span class="text-indigo-700 font-bold">Max: 500 guests</span>
+          </div>
+          <div class="bg-amber-100 rounded-xl px-4 py-2"><span class="text-amber-700 font-bold">₹30,000/day</span>
+          </div>
+         </div>
+         <h4 class="font-bold text-slate-800 mb-2">Best For: Presentations &amp; Seminars</h4>
+         <ul class="text-sm text-slate-600 space-y-2 mb-4">
+          <li>✓ Rows of chairs facing the stage</li>
+          <li>✓ Projector &amp; screen included</li>
+          <li>✓ Professional sound system</li>
+          <li>✓ Podium with microphone</li>
+         </ul><button onclick="openBookingModal('theater')" class="w-full py-3 bg-indigo-500 text-white rounded-xl font-bold hover:bg-indigo-600 transition-colors">Book Theater Style</button>
+        </div>
+       </div><!-- U-Shape -->
+       <div id="rooms-ushape" class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow">
+        <div class="h-48 bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center">
+         <div class="text-center text-white"><span class="text-6xl block mb-2">🔲</span> <span class="font-display text-xl">U-Shape</span>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center gap-4 mb-4">
+          <div class="bg-teal-100 rounded-xl px-4 py-2"><span class="text-teal-700 font-bold">Max: 40 guests</span>
+          </div>
+          <div class="bg-amber-100 rounded-xl px-4 py-2"><span class="text-amber-700 font-bold">₹15,000/day</span>
+          </div>
+         </div>
+         <h4 class="font-bold text-slate-800 mb-2">Best For: Small Workshops</h4>
+         <ul class="text-sm text-slate-600 space-y-2 mb-4">
+          <li>✓ Interactive discussion setup</li>
+          <li>✓ Whiteboard &amp; flipcharts</li>
+          <li>✓ Individual table space</li>
+          <li>✓ AV equipment available</li>
+         </ul><button onclick="openBookingModal('ushape')" class="w-full py-3 bg-teal-500 text-white rounded-xl font-bold hover:bg-teal-600 transition-colors">Book U-Shape</button>
+        </div>
+       </div><!-- Boardroom -->
+       <div id="rooms-boardroom" class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow">
+        <div class="h-48 bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center">
+         <div class="text-center text-white"><span class="text-6xl block mb-2">📋</span> <span class="font-display text-xl">Boardroom</span>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center gap-4 mb-4">
+          <div class="bg-slate-200 rounded-xl px-4 py-2"><span class="text-slate-700 font-bold">Max: 20 guests</span>
+          </div>
+          <div class="bg-amber-100 rounded-xl px-4 py-2"><span class="text-amber-700 font-bold">₹10,000/day</span>
+          </div>
+         </div>
+         <h4 class="font-bold text-slate-800 mb-2">Best For: Meetings</h4>
+         <ul class="text-sm text-slate-600 space-y-2 mb-4">
+          <li>✓ Executive conference table</li>
+          <li>✓ Video conferencing setup</li>
+          <li>✓ Ergonomic chairs</li>
+          <li>✓ Private &amp; soundproof</li>
+         </ul><button onclick="openBookingModal('boardroom')" class="w-full py-3 bg-slate-700 text-white rounded-xl font-bold hover:bg-slate-800 transition-colors">Book Boardroom</button>
+        </div>
+       </div><!-- Banquet -->
+       <div id="rooms-banquet" class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow">
+        <div class="h-48 bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
+         <div class="text-center text-white"><span class="text-6xl block mb-2">🍽️</span> <span class="font-display text-xl">Banquet Hall</span>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center gap-4 mb-4">
+          <div class="bg-amber-100 rounded-xl px-4 py-2"><span class="text-amber-700 font-bold">Max: 300 guests</span>
+          </div>
+          <div class="bg-amber-100 rounded-xl px-4 py-2"><span class="text-amber-700 font-bold">₹50,000/day</span>
+          </div>
+         </div>
+         <h4 class="font-bold text-slate-800 mb-2">Best For: Dining &amp; Receptions</h4>
+         <ul class="text-sm text-slate-600 space-y-2 mb-4">
+          <li>✓ Round tables with seating</li>
+          <li>✓ Dance floor area</li>
+          <li>✓ Stage &amp; DJ booth</li>
+          <li>✓ Catering facilities</li>
+         </ul><button onclick="openBookingModal('banquet')" class="w-full py-3 bg-amber-500 text-white rounded-xl font-bold hover:bg-amber-600 transition-colors">Book Banquet Hall</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- SERVICES PAGE -->
+    <section id="page-services" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="text-center mb-12"><span class="text-amber-600 font-medium">What We Offer</span>
+       <h2 class="font-display text-4xl font-bold text-slate-800 mt-2">Our Services</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 mb-12"><!-- Decoration Services -->
+       <div class="bg-white rounded-3xl shadow-xl p-8">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-3xl">
+          🎈
+         </div>
+         <div>
+          <h3 class="font-display text-2xl font-bold text-slate-800">Decoration Services</h3>
+          <p class="text-slate-600">Transform any space into magic</p>
+         </div>
+        </div>
+        <div class="space-y-4">
+         <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+          <div class="flex items-center gap-3"><span class="text-2xl">🎈</span> <span class="font-medium">Balloon Decoration</span>
+          </div><span class="text-amber-600 font-bold">From ₹5,000</span>
+         </div>
+         <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+          <div class="flex items-center gap-3"><span class="text-2xl">🌸</span> <span class="font-medium">Flower Decoration</span>
+          </div><span class="text-amber-600 font-bold">From ₹8,000</span>
+         </div>
+         <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+          <div class="flex items-center gap-3"><span class="text-2xl">✨</span> <span class="font-medium">Theme Decoration</span>
+          </div><span class="text-amber-600 font-bold">From ₹15,000</span>
+         </div>
+         <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+          <div class="flex items-center gap-3"><span class="text-2xl">🎪</span> <span class="font-medium">Complete Venue Setup</span>
+          </div><span class="text-amber-600 font-bold">From ₹50,000</span>
+         </div>
+        </div>
+       </div><!-- Event Services -->
+       <div class="bg-white rounded-3xl shadow-xl p-8">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center text-3xl">
+          🎭
+         </div>
+         <div>
+          <h3 class="font-display text-2xl font-bold text-slate-800">Event Services</h3>
+          <p class="text-slate-600">Complete event management</p>
+         </div>
+        </div>
+        <div class="space-y-4">
+         <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+          <div class="flex items-center gap-3"><span class="text-2xl">🎧</span> <span class="font-medium">DJ &amp; Music</span>
+          </div><span class="text-amber-600 font-bold">From ₹15,000</span>
+         </div>
+         <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+          <div class="flex items-center gap-3"><span class="text-2xl">💡</span> <span class="font-medium">Lighting Setup</span>
+          </div><span class="text-amber-600 font-bold">From ₹8,000</span>
+         </div>
+         <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+          <div class="flex items-center gap-3"><span class="text-2xl">💃</span> <span class="font-medium">Dance Performance</span>
+          </div><span class="text-amber-600 font-bold">From ₹12,000</span>
+         </div>
+         <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+          <div class="flex items-center gap-3"><span class="text-2xl">📸</span> <span class="font-medium">Photography</span>
+          </div><span class="text-amber-600 font-bold">From ₹20,000</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Process -->
+      <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-3xl p-8 text-white">
+       <h3 class="font-display text-2xl font-bold mb-8 text-center">How We Work</h3>
+       <div class="grid md:grid-cols-4 gap-6">
+        <div class="text-center">
+         <div class="w-16 h-16 mx-auto bg-white/20 rounded-full flex items-center justify-center text-3xl mb-4">
+          1
+         </div>
+         <h4 class="font-bold mb-2">Consultation</h4>
+         <p class="text-sm text-white/80">Discuss your vision and requirements</p>
+        </div>
+        <div class="text-center">
+         <div class="w-16 h-16 mx-auto bg-white/20 rounded-full flex items-center justify-center text-3xl mb-4">
+          2
+         </div>
+         <h4 class="font-bold mb-2">Planning</h4>
+         <p class="text-sm text-white/80">Create detailed design &amp; budget</p>
+        </div>
+        <div class="text-center">
+         <div class="w-16 h-16 mx-auto bg-white/20 rounded-full flex items-center justify-center text-3xl mb-4">
+          3
+         </div>
+         <h4 class="font-bold mb-2">Execution</h4>
+         <p class="text-sm text-white/80">Professional setup by our team</p>
+        </div>
+        <div class="text-center">
+         <div class="w-16 h-16 mx-auto bg-white/20 rounded-full flex items-center justify-center text-3xl mb-4">
+          4
+         </div>
+         <h4 class="font-bold mb-2">Celebration</h4>
+         <p class="text-sm text-white/80">Enjoy your perfect event!</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- ABOUT PAGE -->
+    <section id="page-about" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="text-center mb-12"><span class="text-amber-600 font-medium">Know Us Better</span>
+       <h2 class="font-display text-4xl font-bold text-slate-800 mt-2">About Us</h2>
+      </div><!-- Owner Section -->
+      <div class="bg-white rounded-3xl shadow-xl p-8 mb-12">
+       <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="w-48 h-48 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-8xl shadow-xl">
+         <img src="copy.jpg "class="w-48 h-48 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-8xl shadow-xl" >
+        </div>
+        <div class="flex-1 text-center md:text-left"><span class="text-amber-600 font-medium">Founder &amp; CEO</span>
+         <h3 class="font-display text-3xl font-bold text-slate-800 mt-1 mb-4">Leo p</p></h3>
+         <p class="text-slate-600 mb-4">With over 15 years of experience in event management and decoration, Leo founded Celebration Decor Events with a vision to bring joy and beauty to every celebration. His passion for creativity and attention to detail has helped create magical moments for thousands of families.</p>
+         <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+          <div class="bg-amber-100 rounded-xl px-4 py-2"><span class="text-amber-700 font-medium">📞 +91 9790313152</span>
+          </div>
+          <div class="bg-amber-100 rounded-xl px-4 py-2"><span class="text-amber-700 font-medium">✉️ leo@celebrationdecor.in</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Team Section -->
+      <div class="mb-12">
+       <h3 class="font-display text-2xl font-bold text-slate-800 mb-6 text-center">Our Expert Team</h3>
+       <div class="grid md:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+         <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-4xl mb-4">
+          👩‍🎨
+         </div>
+         <h4 class="font-bold text-slate-800">Siranjeevi</h4>
+         <p class="text-sm text-amber-600 mb-2">Lead Designer</p>
+         <p class="text-xs text-slate-500">10+ years in floral &amp; balloon design</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+         <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-4xl mb-4">
+          👨‍🔧
+         </div>
+         <h4 class="font-bold text-slate-800">Edwin </h4>
+         <p class="text-sm text-amber-600 mb-2">Technical Head</p>
+         <p class="text-xs text-slate-500">Lighting &amp; sound specialist</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+         <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center text-4xl mb-4">
+          👩‍💼
+         </div>
+         <h4 class="font-bold text-slate-800">Anto</h4>
+         <p class="text-sm text-amber-600 mb-2">Event Manager</p>
+         <p class="text-xs text-slate-500">Wedding &amp; corporate events</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+         <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-purple-400 to-violet-500 flex items-center justify-center text-4xl mb-4">
+          👨‍🎤
+         </div>
+         <h4 class="font-bold text-slate-800">Prasanth</h4>
+         <p class="text-sm text-amber-600 mb-2">DJ &amp; Entertainment</p>
+         <p class="text-xs text-slate-500">Music &amp; performance coordinator</p>
+        </div>
+       </div>
+      </div><!-- Contact Info -->
+      <div class="bg-gradient-to-r from-slate-800 to-slate-900 rounded-3xl p-8 text-white">
+       <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+         <div class="text-4xl mb-4">
+          📍
+         </div>
+         <h4 class="font-bold mb-2">Our Office</h4>
+         <p class="text-white/70 text-sm">Elathagiri,bus stand,<br>
+          krishnagiri - 635108</p>
+        </div>
+        <div class="text-center">
+         <div class="text-4xl mb-4">
+          📞
+         </div>
+         <h4 class="font-bold mb-2">Call Us</h4>
+         <p class="text-white/70 text-sm">+91 9790313152<br>
+          +91 9790313152</p>
+        </div>
+        <div class="text-center">
+         <div class="text-4xl mb-4">
+          🕐
+         </div>
+         <h4 class="font-bold mb-2">Working Hours</h4>
+         <p class="text-white/70 text-sm">Mon-Sat: 9AM - 8PM<br>
+          Sunday: 10AM - 6PM</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- ADMIN DASHBOARD -->
+    <section id="page-admin" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 py-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+       <div>
+        <h2 class="font-display text-3xl font-bold text-slate-800">Admin Dashboard</h2>
+        <p class="text-slate-600">Manage bookings, revenue, and operations</p>
+       </div>
+       <div class="flex gap-2"><button onclick="exportData()" class="px-4 py-2 bg-slate-700 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors">📥 Export Data</button>
+       </div>
+      </div><!-- Admin Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-2"><span class="text-3xl">📋</span> <span class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">+12%</span>
+        </div>
+        <div class="text-2xl font-bold text-slate-800" id="admin-total-bookings">
+         0
+        </div>
+        <div class="text-sm text-slate-500">
+         Total Bookings
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-2"><span class="text-3xl">💰</span> <span class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">+18%</span>
+        </div>
+        <div class="text-2xl font-bold text-slate-800" id="admin-total-revenue">
+         ₹0
+        </div>
+        <div class="text-sm text-slate-500">
+         Total Revenue
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-2"><span class="text-3xl">⏳</span>
+        </div>
+        <div class="text-2xl font-bold text-amber-600" id="admin-pending">
+         0
+        </div>
+        <div class="text-sm text-slate-500">
+         Pending
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-2"><span class="text-3xl">✅</span>
+        </div>
+        <div class="text-2xl font-bold text-green-600" id="admin-completed">
+         0
+        </div>
+        <div class="text-sm text-slate-500">
+         Completed
+        </div>
+       </div>
+      </div><!-- Bookings Table -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+       <div class="p-6 border-b border-slate-200">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+         <h3 class="font-bold text-lg text-slate-800">All Bookings</h3>
+         <div class="flex gap-2"><select id="admin-filter-status" onchange="filterBookings()" class="px-3 py-2 border border-slate-300 rounded-lg text-sm"> <option value="">All Status</option> <option value="pending">Pending</option> <option value="confirmed">Confirmed</option> <option value="completed">Completed</option> <option value="cancelled">Cancelled</option> </select>
+         </div>
+        </div>
+       </div>
+       <div class="overflow-x-auto">
+        <table class="w-full">
+         <thead class="bg-slate-50">
+          <tr>
+           <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">Customer</th>
+           <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">Event</th>
+           <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">Date</th>
+           <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">Amount</th>
+           <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">Status</th>
+           <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">Assigned</th>
+           <th class="text-left px-6 py-4 text-sm font-semibold text-slate-600">Actions</th>
+          </tr>
+         </thead>
+         <tbody id="admin-bookings-table">
+          <tr>
+           <td colspan="7" class="px-6 py-12 text-center text-slate-500">
+            <div class="text-4xl mb-2">
+             📋
+            </div><p>No bookings yet. Bookings will appear here.</p></td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+     </div>
+    </section><!-- EVENT ORGANIZER DASHBOARD -->
+    <section id="page-organizer" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 py-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+       <div>
+        <h2 class="font-display text-3xl font-bold text-slate-800">Event Organizer Dashboard</h2>
+        <p class="text-slate-600">Manage your assigned events</p>
+       </div>
+      </div><!-- Organizer Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="text-3xl mb-2">
+         📅
+        </div>
+        <div class="text-2xl font-bold text-slate-800" id="organizer-assigned">
+         0
+        </div>
+        <div class="text-sm text-slate-500">
+         Assigned Events
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="text-3xl mb-2">
+         🔜
+        </div>
+        <div class="text-2xl font-bold text-amber-600" id="organizer-upcoming">
+         0
+        </div>
+        <div class="text-sm text-slate-500">
+         Upcoming
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="text-3xl mb-2">
+         ✅
+        </div>
+        <div class="text-2xl font-bold text-green-600" id="organizer-done">
+         0
+        </div>
+        <div class="text-sm text-slate-500">
+         Completed
+        </div>
+       </div>
+      </div><!-- Assigned Events -->
+      <div class="bg-white rounded-2xl shadow-xl p-6">
+       <h3 class="font-bold text-lg text-slate-800 mb-6">My Assigned Events</h3>
+       <div id="organizer-events-list" class="space-y-4">
+        <div class="text-center py-12 text-slate-500">
+         <div class="text-4xl mb-2">
+          📋
+         </div>
+         <p>No events assigned yet.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- USER BOOKINGS PAGE -->
+    <section id="page-user-bookings" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 py-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+       <div>
+        <h2 class="font-display text-3xl font-bold text-slate-800">My Bookings</h2>
+        <p class="text-slate-600">Track your event bookings</p>
+       </div><button onclick="openBookingModal()" class="px-6 py-3 bg-amber-500 text-white rounded-xl font-bold hover:bg-amber-600 transition-colors">+ New Booking</button>
+      </div>
+      <div id="user-bookings-list" class="space-y-4">
+       <div class="text-center py-12 text-slate-500 bg-white rounded-2xl shadow-lg">
+        <div class="text-6xl mb-4">
+         🎊
+        </div>
+        <p class="text-lg">No bookings yet</p>
+        <p class="text-sm">Start planning your celebration!</p><button onclick="openBookingModal()" class="mt-4 px-6 py-3 bg-amber-500 text-white rounded-xl font-bold hover:bg-amber-600 transition-colors">Book Now</button>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="gradient-royal text-white py-12">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <div class="flex items-center gap-2 mb-4"><span class="text-3xl">🎊</span> <span id="footer-company" class="font-display text-xl font-bold text-amber-400">Celebration Decor</span>
+       </div>
+       <p class="text-white/70 text-sm">Creating magical moments and unforgettable celebrations since 2010.</p>
+      </div>
+      <div>
+       <h4 class="font-bold mb-4 text-amber-400">Quick Links</h4>
+       <ul class="space-y-2 text-sm">
+        <li><a onclick="navigateTo('home')" class="text-white/70 hover:text-amber-400 cursor-pointer">Home</a></li>
+        <li><a onclick="navigateTo('services')" class="text-white/70 hover:text-amber-400 cursor-pointer">Services</a></li>
+        <li><a onclick="navigateTo('about')" class="text-white/70 hover:text-amber-400 cursor-pointer">About Us</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-bold mb-4 text-amber-400">Services</h4>
+       <ul class="space-y-2 text-sm">
+        <li><a onclick="navigateTo('decorations')" class="text-white/70 hover:text-amber-400 cursor-pointer">Decorations</a></li>
+        <li><a onclick="navigateTo('events')" class="text-white/70 hover:text-amber-400 cursor-pointer">Events</a></li>
+        <li><a onclick="navigateTo('rooms')" class="text-white/70 hover:text-amber-400 cursor-pointer">Venue Booking</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-bold mb-4 text-amber-400">Contact</h4>
+       <ul class="space-y-2 text-sm text-white/70">
+        <li>📍 Elathagiri-Bus stand</li>
+        <li>📞 +91 9790313152</li>
+        <li>✉️ leo@celebrationdecor.in</li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-white/20 pt-8 text-center text-sm text-white/50">
+      <p>© 2026 Celebration Decor Events. All rights reserved.</p>
+     </div>
+    </div>
+   </footer><!-- Booking Modal -->
+   <div id="booking-modal" class="modal-overlay hidden">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90%] overflow-y-auto m-4">
+     <div class="sticky top-0 bg-white border-b border-slate-200 p-6 flex justify-between items-center rounded-t-3xl">
+      <h3 class="font-display text-2xl font-bold text-slate-800">Book Your Event</h3><button onclick="closeBookingModal()" class="text-slate-400 hover:text-slate-600 text-2xl">×</button>
+     </div>
+     <form id="booking-form" class="p-6 space-y-6" onsubmit="submitBooking(event)"><!-- Customer Info -->
+      <div class="space-y-4">
+       <h4 class="font-bold text-slate-700 flex items-center gap-2"><span class="text-xl">👤</span> Your Details</h4>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div><label for="customer-name" class="block text-sm font-medium text-slate-600 mb-1">Full Name *</label> <input type="text" id="customer-name" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-transparent" placeholder="Your name">
+        </div>
+        <div><label for="customer-phone" class="block text-sm font-medium text-slate-600 mb-1">Phone Number *</label> <input type="tel" id="customer-phone" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-transparent" placeholder="+91 98765 43210">
+        </div>
+       </div>
+       <div><label for="customer-email" class="block text-sm font-medium text-slate-600 mb-1">Email Address *</label> <input type="email" id="customer-email" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-transparent" placeholder="your@email.com">
+       </div>
+      </div><!-- Event Details -->
+      <div class="space-y-4">
+       <h4 class="font-bold text-slate-700 flex items-center gap-2"><span class="text-xl">🎉</span> Event Details</h4>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div><label for="event-type" class="block text-sm font-medium text-slate-600 mb-1">Event Type *</label> <select id="event-type" required onchange="updatePricing()" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-transparent"> <option value="">Select event type</option> <option value="wedding">💒 Wedding</option> <option value="birthday">🎂 Birthday Party</option> <option value="corporate">🏢 Corporate Event</option> <option value="reception">🍽️ Reception</option> <option value="engagement">💍 Engagement</option> <option value="babyshower">👶 Baby Shower</option> <option value="anniversary">💑 Anniversary</option> </select>
+        </div>
+        <div><label for="decoration-type" class="block text-sm font-medium text-slate-600 mb-1">Decoration Style *</label> <select id="decoration-type" required onchange="updatePricing()" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-transparent"> <option value="">Select style</option> <option value="balloon">🎈 Balloon Decoration</option> <option value="flower">🌸 Flower Decoration</option> <option value="mixed">✨ Mixed (Balloon + Flower)</option> <option value="theme">🎭 Theme Based</option> </select>
+        </div>
+       </div>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div><label for="event-date" class="block text-sm font-medium text-slate-600 mb-1">Event Date *</label> <input type="date" id="event-date" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-transparent">
+        </div>
+        <div><label for="guest-count" class="block text-sm font-medium text-slate-600 mb-1">Expected Guests *</label> <input type="number" id="guest-count" required min="1" max="1000" onchange="updatePricing()" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-transparent" placeholder="100">
+        </div>
+       </div>
+      </div><!-- Room Selection -->
+      <div class="space-y-4">
+       <h4 class="font-bold text-slate-700 flex items-center gap-2"><span class="text-xl">🏛️</span> Venue Setup (Optional)</h4>
+       <div><label for="room-type" class="block text-sm font-medium text-slate-600 mb-1">Room Configuration</label> <select id="room-type" onchange="updatePricing()" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-transparent"> <option value="">No venue needed</option> <option value="theater">🎭 Theater Style (₹30,000)</option> <option value="ushape">🔲 U-Shape (₹15,000)</option> <option value="boardroom">📋 Boardroom (₹10,000)</option> <option value="banquet">🍽️ Banquet Hall (₹50,000)</option> </select>
+       </div>
+      </div><!-- Additional Services -->
+      <div class="space-y-4">
+       <h4 class="font-bold text-slate-700 flex items-center gap-2"><span class="text-xl">➕</span> Additional Services</h4>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-3"><label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-amber-50 transition-colors"> <input type="checkbox" id="addon-dj" onchange="updatePricing()" class="rounded text-amber-500"> <span class="text-sm">🎧 DJ (₹15k)</span> </label> <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-amber-50 transition-colors"> <input type="checkbox" id="addon-lights" onchange="updatePricing()" class="rounded text-amber-500"> <span class="text-sm">💡 Lights (₹8k)</span> </label> <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-amber-50 transition-colors"> <input type="checkbox" id="addon-dance" onchange="updatePricing()" class="rounded text-amber-500"> <span class="text-sm">💃 Dance (₹12k)</span> </label> <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-amber-50 transition-colors"> <input type="checkbox" id="addon-photo" onchange="updatePricing()" class="rounded text-amber-500"> <span class="text-sm">📸 Photo (₹20k)</span> </label>
+       </div>
+      </div><!-- Notes -->
+      <div><label for="booking-notes" class="block text-sm font-medium text-slate-600 mb-1">Special Requirements</label> <textarea id="booking-notes" rows="3" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-400 focus:border-transparent" placeholder="Any special requests or themes..."></textarea>
+      </div><!-- Price Summary -->
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl p-6">
+       <h4 class="font-bold text-slate-700 mb-4">Price Summary</h4>
+       <div id="price-breakdown" class="space-y-2 text-sm">
+        <div class="flex justify-between"><span class="text-slate-600">Base Decoration</span> <span id="price-decoration">₹0</span>
+        </div>
+        <div class="flex justify-between"><span class="text-slate-600">Venue</span> <span id="price-venue">₹0</span>
+        </div>
+        <div class="flex justify-between"><span class="text-slate-600">Add-ons</span> <span id="price-addons">₹0</span>
+        </div>
+       </div>
+       <div class="border-t border-amber-200 mt-4 pt-4 flex justify-between items-center"><span class="font-bold text-lg text-slate-800">Estimated Total</span> <span id="price-total" class="font-bold text-2xl text-amber-600">₹0</span>
+       </div>
+      </div><!-- Submit --> <button type="submit" id="submit-booking-btn" class="w-full py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl font-bold text-lg hover:from-amber-600 hover:to-orange-600 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"> <span id="submit-btn-text">Confirm Booking</span> <span id="submit-btn-loading" class="hidden">Processing...</span> </button>
+     </form>
+    </div>
+   </div><!-- Edit Booking Modal -->
+   <div id="edit-booking-modal" class="modal-overlay hidden">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md m-4 p-6">
+     <div class="flex justify-between items-center mb-6">
+      <h3 class="font-display text-xl font-bold text-slate-800">Update Booking</h3><button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600 text-2xl">×</button>
+     </div>
+     <form id="edit-booking-form" onsubmit="saveEditedBooking(event)" class="space-y-4"><input type="hidden" id="edit-booking-id">
+      <div><label class="block text-sm font-medium text-slate-600 mb-1">Status</label> <select id="edit-status" class="w-full px-4 py-3 border border-slate-300 rounded-xl"> <option value="pending">⏳ Pending</option> <option value="confirmed">✅ Confirmed</option> <option value="completed">🎉 Completed</option> <option value="cancelled">❌ Cancelled</option> </select>
+      </div>
+      <div><label class="block text-sm font-medium text-slate-600 mb-1">Assign To</label> <select id="edit-assigned" class="w-full px-4 py-3 border border-slate-300 rounded-xl"> <option value="">Not Assigned</option> <option value="priya">Priya Mehta</option> <option value="amit">Amit Singh</option> <option value="neha">Neha Sharma</option> <option value="vikram">Vikram Rao</option> </select>
+      </div>
+      <div class="flex gap-3 pt-4"><button type="button" onclick="closeEditModal()" class="flex-1 py-3 border border-slate-300 text-slate-700 rounded-xl font-medium hover:bg-slate-50 transition-colors">Cancel</button> <button type="submit" id="edit-submit-btn" class="flex-1 py-3 bg-amber-500 text-white rounded-xl font-bold hover:bg-amber-600 transition-colors disabled:opacity-50"> <span id="edit-btn-text">Save Changes</span> <span id="edit-btn-loading" class="hidden">Saving...</span> </button>
+      </div>
+     </form>
+    </div>
+   </div><!-- Delete Confirmation Modal -->
+   <div id="delete-modal" class="modal-overlay hidden">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm m-4 p-6 text-center">
+     <div class="text-5xl mb-4">
+      ⚠️
+     </div>
+     <h3 class="font-display text-xl font-bold text-slate-800 mb-2">Delete Booking?</h3>
+     <p class="text-slate-600 mb-6">This action cannot be undone.</p>
+     <div class="flex gap-3"><button onclick="closeDeleteModal()" class="flex-1 py-3 border border-slate-300 text-slate-700 rounded-xl font-medium hover:bg-slate-50 transition-colors">Cancel</button> <button onclick="confirmDelete()" id="delete-confirm-btn" class="flex-1 py-3 bg-red-500 text-white rounded-xl font-bold hover:bg-red-600 transition-colors disabled:opacity-50"> <span id="delete-btn-text">Delete</span> <span id="delete-btn-loading" class="hidden">Deleting...</span> </button>
+     </div>
+    </div>
+   </div><!-- Toast Notification -->
+   <div id="toast" class="toast"></div>
+  </div>
+  <script>
+    // ============ STATE ============
+    let allBookings = [];
+    let currentRole = 'user';
+    let currentPage = 'home';
+    let deleteTargetBooking = null;
+    let editTargetBooking = null;
+
+    const defaultConfig = {
+      company_name: 'Celebration Decor',
+      tagline: 'Creating Magical Moments',
+      primary_color: '#D4AF37',
+      secondary_color: '#1a1a2e',
+      accent_color: '#F59E0B',
+      text_color: '#1E293B',
+      background_color: '#FEF3C7'
+    };
+
+    // ============ SDK INITIALIZATION ============
+    const dataHandler = {
+      onDataChanged(data) {
+        allBookings = data || [];
+        renderAllViews();
+      }
+    };
+
+    async function initializeApp() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            document.getElementById('nav-company').textContent = config.company_name || defaultConfig.company_name;
+            document.getElementById('nav-tagline').textContent = config.tagline || defaultConfig.tagline;
+            document.getElementById('footer-company').textContent = config.company_name || defaultConfig.company_name;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              { get: () => config.primary_color || defaultConfig.primary_color, set: (v) => window.elementSdk.setConfig({ primary_color: v }) },
+              { get: () => config.secondary_color || defaultConfig.secondary_color, set: (v) => window.elementSdk.setConfig({ secondary_color: v }) },
+              { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => window.elementSdk.setConfig({ accent_color: v }) },
+              { get: () => config.text_color || defaultConfig.text_color, set: (v) => window.elementSdk.setConfig({ text_color: v }) },
+              { get: () => config.background_color || defaultConfig.background_color, set: (v) => window.elementSdk.setConfig({ background_color: v }) }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['company_name', config.company_name || defaultConfig.company_name],
+            ['tagline', config.tagline || defaultConfig.tagline]
+          ])
+        });
+      }
+
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+
+      // Set minimum date for event booking
+      const dateInput = document.getElementById('event-date');
+      if (dateInput) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dateInput.min = tomorrow.toISOString().split('T')[0];
+      }
+    }
+
+    initializeApp();
+
+    // ============ NAVIGATION ============
+    function navigateTo(page, section = null) {
+      document.querySelectorAll('.page-section').forEach(p => p.classList.add('hidden'));
+      
+      const targetPage = document.getElementById(`page-${page}`);
+      if (targetPage) {
+        targetPage.classList.remove('hidden');
+        currentPage = page;
+      }
+
+      if (section) {
+        setTimeout(() => {
+          const sectionEl = document.getElementById(`${page}-${section}`);
+          if (sectionEl) {
+            sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 100);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Close mobile menu
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function toggleUserMenu() {
+      document.getElementById('user-menu').classList.toggle('hidden');
+    }
+
+    // Close menus on outside click
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#user-menu') && !e.target.closest('[onclick*="toggleUserMenu"]')) {
+        document.getElementById('user-menu').classList.add('hidden');
+      }
+    });
+
+    function switchRole(role) {
+      currentRole = role;
+      const roleDisplay = document.getElementById('user-role');
+      const avatar = document.getElementById('user-avatar');
+      
+      switch(role) {
+        case 'admin':
+          roleDisplay.textContent = 'Admin';
+          avatar.textContent = 'A';
+          navigateTo('admin');
+          break;
+        case 'organizer':
+          roleDisplay.textContent = 'Organizer';
+          avatar.textContent = 'O';
+          navigateTo('organizer');
+          break;
+        default:
+          roleDisplay.textContent = 'User';
+          avatar.textContent = 'U';
+          navigateTo('user-bookings');
+      }
+      
+      document.getElementById('user-menu').classList.add('hidden');
+    }
+
+    // ============ BOOKING MODAL ============
+    function openBookingModal(preselect = null) {
+      document.getElementById('booking-modal').classList.remove('hidden');
+      document.getElementById('booking-form').reset();
+      
+      if (preselect) {
+        const decorationType = document.getElementById('decoration-type');
+        const eventType = document.getElementById('event-type');
+        const roomType = document.getElementById('room-type');
+        
+        switch(preselect) {
+          case 'balloon':
+            decorationType.value = 'balloon';
+            break;
+          case 'flower':
+            decorationType.value = 'flower';
+            break;
+          case 'marriage':
+            eventType.value = 'wedding';
+            decorationType.value = 'flower';
+            break;
+          case 'birthday':
+            eventType.value = 'birthday';
+            decorationType.value = 'balloon';
+            break;
+          case 'corporate':
+            eventType.value = 'corporate';
+            decorationType.value = 'mixed';
+            break;
+          case 'theater':
+          case 'ushape':
+          case 'boardroom':
+          case 'banquet':
+            roomType.value = preselect;
+            break;
+          case 'dj':
+            document.getElementById('addon-dj').checked = true;
+            break;
+          case 'lights':
+            document.getElementById('addon-lights').checked = true;
+            break;
+          case 'dance':
+            document.getElementById('addon-dance').checked = true;
+            break;
+        }
+      }
+      
+      updatePricing();
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+
+    function updatePricing() {
+      const eventType = document.getElementById('event-type').value;
+      const decorationType = document.getElementById('decoration-type').value;
+      const guestCount = parseInt(document.getElementById('guest-count').value) || 0;
+      const roomType = document.getElementById('room-type').value;
+      
+      // Decoration pricing
+      let decorationPrice = 0;
+      const baseDecorationPrices = {
+        balloon: 5000,
+        flower: 8000,
+        mixed: 12000,
+        theme: 15000
+      };
+      
+      const eventMultipliers = {
+        wedding: 10,
+        birthday: 1,
+        corporate: 3,
+        reception: 5,
+        engagement: 4,
+        babyshower: 2,
+        anniversary: 3
+      };
+      
+      if (decorationType && eventType) {
+        decorationPrice = (baseDecorationPrices[decorationType] || 5000) * (eventMultipliers[eventType] || 1);
+        // Add per-guest cost for larger events
+        if (guestCount > 50) {
+          decorationPrice += (guestCount - 50) * 100;
+        }
+      }
+      
+      // Room pricing
+      const roomPrices = {
+        theater: 30000,
+        ushape: 15000,
+        boardroom: 10000,
+        banquet: 50000
+      };
+      const venuePrice = roomPrices[roomType] || 0;
+      
+      // Add-ons
+      let addonsPrice = 0;
+      if (document.getElementById('addon-dj').checked) addonsPrice += 15000;
+      if (document.getElementById('addon-lights').checked) addonsPrice += 8000;
+      if (document.getElementById('addon-dance').checked) addonsPrice += 12000;
+      if (document.getElementById('addon-photo').checked) addonsPrice += 20000;
+      
+      // Update display
+      document.getElementById('price-decoration').textContent = formatCurrency(decorationPrice);
+      document.getElementById('price-venue').textContent = formatCurrency(venuePrice);
+      document.getElementById('price-addons').textContent = formatCurrency(addonsPrice);
+      document.getElementById('price-total').textContent = formatCurrency(decorationPrice + venuePrice + addonsPrice);
+    }
+
+    function formatCurrency(amount) {
+      return '₹' + amount.toLocaleString('en-IN');
+    }
+
+    async function submitBooking(e) {
+      e.preventDefault();
+      
+      if (allBookings.length >= 999) {
+        showToast('Maximum booking limit reached. Please contact support.', 'error');
+        return;
+      }
+      
+      const submitBtn = document.getElementById('submit-booking-btn');
+      const btnText = document.getElementById('submit-btn-text');
+      const btnLoading = document.getElementById('submit-btn-loading');
+      
+      submitBtn.disabled = true;
+      btnText.classList.add('hidden');
+      btnLoading.classList.remove('hidden');
+      
+      const priceText = document.getElementById('price-total').textContent;
+      const totalAmount = parseInt(priceText.replace(/[₹,]/g, '')) || 0;
+      
+      const eventTypeSelect = document.getElementById('event-type');
+      const decorationTypeSelect = document.getElementById('decoration-type');
+      const roomTypeSelect = document.getElementById('room-type');
+      
+      const bookingData = {
+        type: 'booking',
+        customerName: document.getElementById('customer-name').value,
+        customerEmail: document.getElementById('customer-email').value,
+        customerPhone: document.getElementById('customer-phone').value,
+        eventType: eventTypeSelect.options[eventTypeSelect.selectedIndex]?.text || '',
+        decorationType: decorationTypeSelect.options[decorationTypeSelect.selectedIndex]?.text || '',
+        roomType: roomTypeSelect.options[roomTypeSelect.selectedIndex]?.text || 'No venue',
+        eventDate: document.getElementById('event-date').value,
+        guestCount: parseInt(document.getElementById('guest-count').value) || 0,
+        totalAmount: totalAmount,
+        status: 'pending',
+        assignedTo: '',
+        notes: document.getElementById('booking-notes').value,
+        createdAt: new Date().toISOString()
+      };
+      
+      const result = await window.dataSdk.create(bookingData);
+      
+      submitBtn.disabled = false;
+      btnText.classList.remove('hidden');
+      btnLoading.classList.add('hidden');
+      
+      if (result.isOk) {
+        showToast('Booking submitted successfully! We will contact you shortly.', 'success');
+        closeBookingModal();
+      } else {
+        showToast('Failed to submit booking. Please try again.', 'error');
+      }
+    }
+
+    // ============ EDIT & DELETE MODALS ============
+    function openEditModal(bookingId) {
+      editTargetBooking = allBookings.find(b => b.__backendId === bookingId);
+      if (!editTargetBooking) return;
+      
+      document.getElementById('edit-booking-id').value = bookingId;
+      document.getElementById('edit-status').value = editTargetBooking.status || 'pending';
+      document.getElementById('edit-assigned').value = editTargetBooking.assignedTo || '';
+      document.getElementById('edit-booking-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-booking-modal').classList.add('hidden');
+      editTargetBooking = null;
+    }
+
+    async function saveEditedBooking(e) {
+      e.preventDefault();
+      if (!editTargetBooking) return;
+      
+      const submitBtn = document.getElementById('edit-submit-btn');
+      const btnText = document.getElementById('edit-btn-text');
+      const btnLoading = document.getElementById('edit-btn-loading');
+      
+      submitBtn.disabled = true;
+      btnText.classList.add('hidden');
+      btnLoading.classList.remove('hidden');
+      
+      const updatedBooking = {
+        ...editTargetBooking,
+        status: document.getElementById('edit-status').value,
+        assignedTo: document.getElementById('edit-assigned').value
+      };
+      
+      const result = await window.dataSdk.update(updatedBooking);
+      
+      submitBtn.disabled = false;
+      btnText.classList.remove('hidden');
+      btnLoading.classList.add('hidden');
+      
+      if (result.isOk) {
+        showToast('Booking updated successfully!', 'success');
+        closeEditModal();
+      } else {
+        showToast('Failed to update booking. Please try again.', 'error');
+      }
+    }
+
+    function openDeleteModal(bookingId) {
+      deleteTargetBooking = allBookings.find(b => b.__backendId === bookingId);
+      if (!deleteTargetBooking) return;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('delete-modal').classList.add('hidden');
+      deleteTargetBooking = null;
+    }
+
+    async function confirmDelete() {
+      if (!deleteTargetBooking) return;
+      
+      const deleteBtn = document.getElementById('delete-confirm-btn');
+      const btnText = document.getElementById('delete-btn-text');
+      const btnLoading = document.getElementById('delete-btn-loading');
+      
+      deleteBtn.disabled = true;
+      btnText.classList.add('hidden');
+      btnLoading.classList.remove('hidden');
+      
+      const result = await window.dataSdk.delete(deleteTargetBooking);
+      
+      deleteBtn.disabled = false;
+      btnText.classList.remove('hidden');
+      btnLoading.classList.add('hidden');
+      
+      if (result.isOk) {
+        showToast('Booking deleted successfully!', 'success');
+        closeDeleteModal();
+      } else {
+        showToast('Failed to delete booking. Please try again.', 'error');
+      }
+    }
+
+    // ============ TOAST ============
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast ${type} show`;
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // ============ RENDER FUNCTIONS ============
+    function renderAllViews() {
+      renderAdminDashboard();
+      renderOrganizerDashboard();
+      renderUserBookings();
+    }
+
+    function renderAdminDashboard() {
+      // Stats
+      const totalBookings = allBookings.length;
+      const totalRevenue = allBookings.reduce((sum, b) => sum + (b.totalAmount || 0), 0);
+      const pending = allBookings.filter(b => b.status === 'pending').length;
+      const completed = allBookings.filter(b => b.status === 'completed').length;
+      
+      document.getElementById('admin-total-bookings').textContent = totalBookings;
+      document.getElementById('admin-total-revenue').textContent = formatCurrency(totalRevenue);
+      document.getElementById('admin-pending').textContent = pending;
+      document.getElementById('admin-completed').textContent = completed;
+      
+      // Table
+      const tableBody = document.getElementById('admin-bookings-table');
+      const filterStatus = document.getElementById('admin-filter-status').value;
+      
+      let filteredBookings = allBookings;
+      if (filterStatus) {
+        filteredBookings = allBookings.filter(b => b.status === filterStatus);
+      }
+      
+      if (filteredBookings.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="px-6 py-12 text-center text-slate-500">
+              <div class="text-4xl mb-2">📋</div>
+              <p>No bookings found.</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      tableBody.innerHTML = filteredBookings.map(booking => {
+        const statusColors = {
+          pending: 'bg-amber-100 text-amber-700',
+          confirmed: 'bg-blue-100 text-blue-700',
+          completed: 'bg-green-100 text-green-700',
+          cancelled: 'bg-red-100 text-red-700'
+        };
+        
+        const assignedNames = {
+          priya: 'Priya M.',
+          amit: 'Amit S.',
+          neha: 'Neha S.',
+          vikram: 'Vikram R.'
+        };
+        
+        return `
+          <tr class="border-b border-slate-100 hover:bg-slate-50">
+            <td class="px-6 py-4">
+              <div class="font-medium text-slate-800">${booking.customerName || 'N/A'}</div>
+              <div class="text-xs text-slate-500">${booking.customerPhone || ''}</div>
+            </td>
+            <td class="px-6 py-4">
+              <div class="text-sm text-slate-700">${booking.eventType || 'N/A'}</div>
+              <div class="text-xs text-slate-500">${booking.decorationType || ''}</div>
+            </td>
+            <td class="px-6 py-4 text-sm text-slate-700">${booking.eventDate || 'N/A'}</td>
+            <td class="px-6 py-4 font-bold text-amber-600">${formatCurrency(booking.totalAmount || 0)}</td>
+            <td class="px-6 py-4">
+              <span class="px-3 py-1 rounded-full text-xs font-medium ${statusColors[booking.status] || 'bg-slate-100 text-slate-700'}">
+                ${booking.status || 'pending'}
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm text-slate-700">${assignedNames[booking.assignedTo] || 'Unassigned'}</td>
+            <td class="px-6 py-4">
+              <div class="flex gap-2">
+                <button onclick="openEditModal('${booking.__backendId}')" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit">✏️</button>
+                <button onclick="openDeleteModal('${booking.__backendId}')" class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Delete">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterBookings() {
+      renderAdminDashboard();
+    }
+
+    function renderOrganizerDashboard() {
+      const assignedBookings = allBookings.filter(b => b.assignedTo);
+      const upcoming = assignedBookings.filter(b => b.status === 'confirmed' || b.status === 'pending').length;
+      const done = assignedBookings.filter(b => b.status === 'completed').length;
+      
+      document.getElementById('organizer-assigned').textContent = assignedBookings.length;
+      document.getElementById('organizer-upcoming').textContent = upcoming;
+      document.getElementById('organizer-done').textContent = done;
+      
+      const eventsList = document.getElementById('organizer-events-list');
+      
+      if (assignedBookings.length === 0) {
+        eventsList.innerHTML = `
+          <div class="text-center py-12 text-slate-500">
+            <div class="text-4xl mb-2">📋</div>
+            <p>No events assigned yet.</p>
+          </div>
+        `;
+        return;
+      }
+      
+      const assignedNames = {
+        priya: 'Priya Mehta',
+        amit: 'Amit Singh',
+        neha: 'Neha Sharma',
+        vikram: 'Vikram Rao'
+      };
+      
+      eventsList.innerHTML = assignedBookings.map(booking => `
+        <div class="border border-slate-200 rounded-xl p-4 hover:shadow-lg transition-shadow">
+          <div class="flex flex-col md:flex-row justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-2xl">🎊</span>
+                <div>
+                  <div class="font-bold text-slate-800">${booking.eventType || 'Event'}</div>
+                  <div class="text-sm text-slate-500">${booking.customerName || 'Customer'}</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-sm">
+                <div><span class="text-slate-500">Date:</span> ${booking.eventDate || 'TBD'}</div>
+                <div><span class="text-slate-500">Guests:</span> ${booking.guestCount || 0}</div>
+                <div><span class="text-slate-500">Decoration:</span> ${booking.decorationType || 'N/A'}</div>
+                <div><span class="text-slate-500">Assigned:</span> ${assignedNames[booking.assignedTo] || 'N/A'}</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-xl font-bold text-amber-600">${formatCurrency(booking.totalAmount || 0)}</div>
+              <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-medium ${
+                booking.status === 'completed' ? 'bg-green-100 text-green-700' :
+                booking.status === 'confirmed' ? 'bg-blue-100 text-blue-700' :
+                'bg-amber-100 text-amber-700'
+              }">${booking.status || 'pending'}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderUserBookings() {
+      const bookingsList = document.getElementById('user-bookings-list');
+      
+      if (allBookings.length === 0) {
+        bookingsList.innerHTML = `
+          <div class="text-center py-12 text-slate-500 bg-white rounded-2xl shadow-lg">
+            <div class="text-6xl mb-4">🎊</div>
+            <p class="text-lg">No bookings yet</p>
+            <p class="text-sm">Start planning your celebration!</p>
+            <button onclick="openBookingModal()" class="mt-4 px-6 py-3 bg-amber-500 text-white rounded-xl font-bold hover:bg-amber-600 transition-colors">Book Now</button>
+          </div>
+        `;
+        return;
+      }
+      
+      bookingsList.innerHTML = allBookings.map(booking => {
+        const statusColors = {
+          pending: 'bg-amber-100 text-amber-700 border-amber-200',
+          confirmed: 'bg-blue-100 text-blue-700 border-blue-200',
+          completed: 'bg-green-100 text-green-700 border-green-200',
+          cancelled: 'bg-red-100 text-red-700 border-red-200'
+        };
+        
+        const statusIcons = {
+          pending: '⏳',
+          confirmed: '✅',
+          completed: '🎉',
+          cancelled: '❌'
+        };
+        
+        return `
+          <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+            <div class="flex flex-col md:flex-row justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-2xl">🎊</div>
+                  <div>
+                    <h4 class="font-bold text-lg text-slate-800">${booking.eventType || 'Event'}</h4>
+                    <p class="text-sm text-slate-500">${booking.decorationType || ''}</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+                  <div>
+                    <span class="text-slate-500">📅 Date</span>
+                    <div class="font-medium text-slate-800">${booking.eventDate || 'TBD'}</div>
+                  </div>
+                  <div>
+                    <span class="text-slate-500">👥 Guests</span>
+                    <div class="font-medium text-slate-800">${booking.guestCount || 0}</div>
+                  </div>
+                  <div>
+                    <span class="text-slate-500">🏛️ Venue</span>
+                    <div class="font-medium text-slate-800">${booking.roomType || 'N/A'}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right flex flex-col justify-between">
+                <div>
+                  <div class="text-2xl font-bold text-amber-600">${formatCurrency(booking.totalAmount || 0)}</div>
+                  <span class="inline-block mt-2 px-4 py-2 rounded-xl text-sm font-medium border ${statusColors[booking.status] || statusColors.pending}">
+                    ${statusIcons[booking.status] || '⏳'} ${booking.status || 'Pending'}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportData() {
+      if (allBookings.length === 0) {
+        showToast('No data to export', 'error');
+        return;
+      }
+      
+      const csv = [
+        ['Customer', 'Phone', 'Email', 'Event', 'Decoration', 'Date', 'Guests', 'Amount', 'Status', 'Assigned'],
+        ...allBookings.map(b => [
+          b.customerName,
+          b.customerPhone,
+          b.customerEmail,
+          b.eventType,
+          b.decorationType,
+          b.eventDate,
+          b.guestCount,
+          b.totalAmount,
+          b.status,
+          b.assignedTo
+        ])
+      ].map(row => row.join(',')).join('\n');
+      
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bookings_${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      
+      showToast('Data exported successfully!', 'success');
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d071614d5427637',t:'MTc3MTUxNzk3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
